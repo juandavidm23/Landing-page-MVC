@@ -1,254 +1,56 @@
 ---
-const services = [
-  {
-    id: "01",
-    title: "Desarrollo de Software Web a la Medida",
-    desc: "Construcción de aplicaciones corporativas robustas con Java Spring Boot en el backend y React en el frontend, garantizando velocidad y escalabilidad.",
-    tag: "SPRING BOOT + REACT"
-  },
-  {
-    id: "02",
-    title: "Arquitectura de APIs y Microservicios",
-    desc: "Diseño de APIs REST y arquitecturas hexagonales preparadas para alto volumen de transacciones, con total desacoplamiento y seguridad.",
-    tag: "MICROSERVICES & REST"
-  },
-  {
-    id: "03",
-    title: "Automatización de Procesos con n8n",
-    desc: "Orquestación de flujos de trabajo inteligentes que conectan tus herramientas actuales, eliminando tareas manuales repetitivas y errores operativos.",
-    tag: "N8N WORKFLOWS"
-  },
-  {
-    id: "04",
-    title: "Business Intelligence & Data Engineering",
-    desc: "Canalizaciones ETL, estructuración de Data Warehouses y tableros interactivos para convertir datos dispersos en decisiones de negocio certeras.",
-    tag: "DATA WAREHOUSE & BI"
-  },
-  {
-    id: "05",
-    title: "Integraciones con CRMs y ERPs",
-    desc: "Conexión transparente de plataformas comerciales (Kommo, Salesforce, HubSpot) con tus bases de datos internas y pasarelas de pago.",
-    tag: "CRM & API INTEGRATION"
-  },
-  {
-    id: "06",
-    title: "Modernización de Sistemas Legacy",
-    desc: "Migración gradual y refactorización de software obsoleto a infraestructuras en la nube modernas, sin interrumpir la operación de tus clientes.",
-    tag: "CLOUD & REFACTOR"
-  }
+const icon = {
+  whatsapp: '<path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>',
+  web: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>',
+  google: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  factura: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  gym: '<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
+  codigo: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+};
+const servicios = [
+  { i: icon.whatsapp, tag: '01 · Atención', t: 'Asistente de WhatsApp', d: 'Responde a tus clientes al instante, agenda citas, toma pedidos y te avisa lo importante, aunque estés ocupado o cerrado.', p: 'Se cotiza en la visita' },
+  { i: icon.web, tag: '02 · Presencia', t: 'Página web', d: 'Una página para que te encuentren, vean lo que vendes y te escriban. Lista en días, con dominio y publicación incluidos.', p: 'Desde $250.000', href: 'https://catalogo-landings.netlify.app/', cta: 'Ver ejemplos' },
+  { i: icon.google, tag: '03 · Visibilidad', t: 'Ficha de Google', d: 'Configuramos tu perfil para que salgas en Google Maps cuando te buscan en Popayán, con fotos, horario y reseñas.', p: 'Se cotiza en la visita' },
+  { i: icon.factura, tag: '04 · Restaurantes', t: 'RestToDash', d: 'Pedidos, caja y factura electrónica ante la DIAN en una sola pantalla, para restaurantes y cafeterías.', p: 'Se cotiza en la visita', href: 'https://resttodash.app', cta: 'Ver RestToDash' },
+  { i: icon.gym, tag: '05 · Gimnasios', t: 'GymDesk', d: 'Entrada de socios con huella, membresías y caja en un solo sistema. Disponible desde diciembre de 2026.', p: 'Se cotiza en la visita' },
+  { i: icon.codigo, tag: '06 · A la medida', t: 'Software a la medida', d: 'Si tu negocio necesita algo que no existe, lo construimos contigo: inventarios, reservas, reportes o lo que pidas.', p: 'Se cotiza en la visita' },
 ];
 ---
-
-<section class="services-section section-padding" id="servicios">
+<section class="section" id="servicios">
   <div class="container">
-    <div class="section-header">
-      <span class="mono-eyebrow">CAPACIDADES TÉCNICAS</span>
-      <h2 class="section-title">Nuestros Servicios de Desarrollo Incluyen:</h2>
-      <p class="section-subtitle">
-        Soluciones de ingeniería diseñadas a la medida exacta de tus procesos operativos y metas comerciales.
-      </p>
-    </div>
-
-    <div class="services-layout">
-      <!-- 2/3 Grid con tarjetas blancas -->
-      <div class="services-cards-grid">
-        {services.map((item) => (
-          <article class="service-card">
-            <div class="card-top">
-              <div class="service-icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
-                </svg>
-              </div>
-              <span class="service-tag">{item.tag}</span>
-            </div>
-            <h3 class="service-title">{item.title}</h3>
-            <p class="service-desc">{item.desc}</p>
-          </article>
-        ))}
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Servicios</span>
+        <h2 class="h2">Todo lo que tu negocio necesita para dar el salto digital</h2>
       </div>
-
-      <!-- 1/3 Card Lateral con valor de ingeniería -->
-      <aside class="services-sidebar-card">
-        <div class="sidebar-visual">
-          <div class="sidebar-badge">EQUIPO SENIOR DEDICADO</div>
-          <h3 class="sidebar-title">Ingeniería Enfocada en Retorno de Inversión (ROI)</h3>
-          <p class="sidebar-text">
-            No somos una fábrica de código masivo. Somos un estudio técnico que se sienta contigo a entender la arquitectura de tu negocio antes de escribir la primera línea.
-          </p>
-          <a href="#contacto" class="btn-primary sidebar-btn">
-            <span>CONSULTAR PROYECTO</span>
-            <span>→</span>
-          </a>
-        </div>
-      </aside>
+      <p class="muted">Escoge lo que necesitas hoy. Lo montamos, te enseñamos a usarlo y seguimos pendientes.</p>
+    </div>
+    <div class="grid">
+      {servicios.map((s) => (
+        <article class="card">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.i} />
+          <span class="eyebrow">{s.tag}</span>
+          <h3 class="h3">{s.t}</h3>
+          <p class="muted">{s.d}</p>
+          <div class="foot">
+            <span class="price">{s.p}</span>
+            {s.href && <a href={s.href} target="_blank" rel="noopener noreferrer" class="link-arrow">{s.cta} →</a>}
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
-  .services-section {
-    background-color: var(--bg);
-  }
-
-  .section-header {
-    margin-bottom: 50px;
-    max-width: 780px;
-  }
-
-  .section-title {
-    font-size: clamp(2rem, 3.2vw, 2.7rem);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--text);
-    margin-bottom: 12px;
-  }
-
-  .section-subtitle {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-  }
-
-  .services-layout {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 32px;
-  }
-
-  .services-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-  }
-
-  .service-card {
-    background-color: var(--surface);
-    border-radius: 12px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: none;
-    border: 1px solid transparent;
-    transition: all 0.25s ease;
-  }
-
-  .service-card:hover {
-    border-color: var(--border-light);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
-  }
-
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-
-  .service-icon-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background-color: var(--primary-soft);
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .service-icon-box svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  .service-tag {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    color: var(--primary);
-    background-color: #F0F4FA;
-    padding: 4px 10px;
-    border-radius: 9999px;
-  }
-
-  .service-title {
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--text);
-    margin-bottom: 10px;
-  }
-
-  .service-desc {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* Sidebar Card */
-  .services-sidebar-card {
-    display: flex;
-  }
-
-  .sidebar-visual {
-    background: linear-gradient(135deg, #182234 0%, #0F172A 100%);
-    border-radius: 16px;
-    padding: 36px 30px;
-    color: #FFFFFF;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .sidebar-badge {
-    align-self: flex-start;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    background: rgba(0, 112, 245, 0.25);
-    color: #60A5FA;
-    border: 1px solid rgba(0, 112, 245, 0.4);
-    padding: 4px 12px;
-    border-radius: 9999px;
-    margin-bottom: 24px;
-  }
-
-  .sidebar-title {
-    font-size: 1.45rem;
-    font-weight: 600;
-    line-height: 1.3;
-    margin-bottom: 14px;
-  }
-
-  .sidebar-text {
-    font-size: 0.92rem;
-    line-height: 1.6;
-    color: #CBD5E1;
-    margin-bottom: 30px;
-  }
-
-
-
-
-
-  .sidebar-btn {
-    width: 100%;
-    margin-top: auto;
-  }
-
-  @media (max-width: 1080px) {
-    .services-layout {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .services-cards-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); transition: border-color 0.2s ease, transform 0.2s ease; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .ic { width: 28px; height: 28px; color: var(--accent); margin-bottom: 4px; }
+  .card p { flex-grow: 1; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .price { font-weight: 600; }
+  .foot .link-arrow { color: var(--accent); }
 </style>
