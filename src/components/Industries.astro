@@ -1,0 +1,53 @@
+---
+const base = 'https://catalogo-landings.netlify.app';
+const industrias = [
+  { n: 'Barberías', f: 'Tus clientes agendan solos y llegan a la hora.', img: 'barberia', url: `${base}/barberia/impacto` },
+  { n: 'Restaurantes', f: 'Pedidos por WhatsApp, caja y factura en un solo lugar.', img: 'restaurante', url: `${base}/restaurante/impacto` },
+  { n: 'Consultorios', f: 'Citas confirmadas y recordatorios sin llamar uno por uno.', img: 'odontologia', url: `${base}/odontologia/impacto` },
+  { n: 'Veterinarias', f: 'Agenda de baños y vacunas, con aviso cuando toca la próxima.', img: 'veterinaria', url: `${base}/veterinaria/impacto` },
+  { n: 'Gimnasios', f: 'Control de entrada, membresías y cobros al día.', img: 'gimnasio', url: `${base}/gimnasio/impacto` },
+];
+---
+<section class="section section--surface" id="industrias">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Industrias</span>
+        <h2 class="h2">Hecho para negocios como el tuyo</h2>
+      </div>
+      <p class="muted">Cada tarjeta abre una plantilla real de nuestro catálogo, hecha para ese tipo de negocio.</p>
+    </div>
+    <div class="grid">
+      {industrias.map((i) => (
+        <a href={i.url} target="_blank" rel="noopener noreferrer" class="card">
+          <img src={`/img/industrias/${i.img}.webp`} alt={`Plantilla de página web para ${i.n.toLowerCase()}`} width="862" height="440" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">{i.n}</h3>
+            <p class="muted">{i.f}</p>
+            <span class="more">Ver plantilla →</span>
+          </div>
+        </a>
+      ))}
+      <div class="card card--soon">
+        <div class="body">
+          <h3 class="h3">Tiendas</h3>
+          <p class="muted">Tu catálogo por WhatsApp y pedidos que no se pierden.</p>
+          <span class="eyebrow soon">Plantilla en preparación</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease; }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card img { width: 100%; aspect-ratio: 862 / 440; object-fit: cover; object-position: top; }
+  .body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 24px; }
+  .more { margin-top: 6px; font-weight: 600; color: var(--accent); }
+  .card--soon { background: transparent; border-style: dashed; justify-content: flex-end; min-height: 260px; }
+  .soon { color: var(--muted); margin-top: 6px; }
+</style>
